@@ -45,34 +45,34 @@ for key in required_keys:
         st.stop()
 
 
-    st.header("📊 Result")
+st.header("📊 Result")
 
-    col1, col2 = st.columns([1, 1])
+col1, col2 = st.columns([1, 1])
 
-    with col1:
-        st.subheader("👤 Student Profile")
+with col1:
+    st.subheader("👤 Student Profile")
 
-        st.write(f"**Name:** {st.session_state['name']}")
-        st.write(f"**Study Hours:** {st.session_state['study_hours']} hrs/week")
-        st.write(f"**Attendance:** {st.session_state['attendance']}%")
-        st.write(f"**Previous Grade:** {st.session_state['previous_grade']}")
-        st.write(f"**Activities:** {st.session_state['activities']}")
+    st.write(f"**Name:** {st.session_state['name']}")
+    st.write(f"**Study Hours:** {st.session_state['study_hours']} hrs/week")
+    st.write(f"**Attendance:** {st.session_state['attendance']}%")
+    st.write(f"**Previous Grade:** {st.session_state['previous_grade']}")
+    st.write(f"**Activities:** {st.session_state['activities']}")
 
-        st.subheader("📈 Prediction")
+    st.subheader("📈 Prediction")
 
-        st.metric(
+    st.metric(
             "Predicted Marks",
             f"{st.session_state['marks']:.2f}"
         )
 
-        if st.session_state["performance"] == "Excellent":
-            st.success("🌟 Excellent")
+    if st.session_state["performance"] == "Excellent":
+        st.success("🌟 Excellent")
 
-        elif st.session_state["performance"] == "Average":
-            st.warning("📚 Average")
+    elif st.session_state["performance"] == "Average":
+        st.warning("📚 Average")
 
-        else:
-            st.error("⚠️ Poor")
+    else:
+        st.error("⚠️ Poor")
 
 st.subheader("📊 Student Performance Analysis")
 
